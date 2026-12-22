@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary_navy">#1B2A4A</color>
+    <color name="primary_navy_dark">#0F172A</color>
+    <color name="accent_gold">#C89B3C</color>
+    <color name="accent_gold_light">#FDF6E7</color>
+    <color name="background_light">#F8FAFC</color>
+    <color name="surface_white">#FFFFFF</color>
+    <color name="text_primary">#1E293B</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="status_success">#16A34A</color>
+    <color name="status_warning">#D97706</color>
+    <color name="status_danger">#DC2626</color>
+</resources>
