@@ -5,7 +5,7 @@ import androidx.room.ForeignKey;
 import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
-@Entity(tableName = "payments",
+@Entity(tableName = "payment",
         foreignKeys = {@ForeignKey(entity = Invoice.class, parentColumns = "id", childColumns = "invoiceId"),
                        @ForeignKey(entity = Customer.class, parentColumns = "id", childColumns = "customerId", onDelete = ForeignKey.RESTRICT)},
         indices = {@Index("invoiceId"), @Index("customerId")})
