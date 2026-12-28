@@ -4,10 +4,13 @@ package com.example.gazapos.entities;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
+import org.jetbrains.annotations.NotNull;
+
 @Entity(tableName = "Category")
 public class Category {
     @PrimaryKey(autoGenerate = true)
     private int id;
+    @NotNull
     private String name;
 
     public Category(String name) {

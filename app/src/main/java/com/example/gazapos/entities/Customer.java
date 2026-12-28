@@ -3,10 +3,13 @@ package com.example.gazapos.entities;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
+import org.jetbrains.annotations.NotNull;
+
 @Entity(tableName = "customer")
 public class Customer {
     @PrimaryKey(autoGenerate = true)
     private int id;
+    @NotNull
     private String name;
     private String phone;
     private String notes;

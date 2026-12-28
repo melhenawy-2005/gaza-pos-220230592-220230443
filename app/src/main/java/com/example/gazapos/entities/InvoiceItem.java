@@ -5,6 +5,8 @@ import androidx.room.ForeignKey;
 import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
+import org.jetbrains.annotations.NotNull;
+
 @Entity(tableName = "invoiceItem",
         foreignKeys = {@ForeignKey(entity = Invoice.class, parentColumns = "id", childColumns = "invoiceId", onDelete = ForeignKey.CASCADE),
                 @ForeignKey(entity = Product.class, parentColumns = "id", childColumns = "productId", onDelete = ForeignKey.RESTRICT)},
@@ -15,6 +17,7 @@ public class InvoiceItem {
     private int id;
     private int invoiceId;
     private int productId;
+    @NotNull
     private String productName;
     private double quantity;
     private double unitPrice;

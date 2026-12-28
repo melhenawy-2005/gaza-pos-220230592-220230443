@@ -5,6 +5,8 @@ import androidx.room.ForeignKey;
 import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
+import org.jetbrains.annotations.NotNull;
+
 @Entity(tableName = "product",
         foreignKeys = @ForeignKey(entity = Category.class, parentColumns = "id", childColumns = "categoryId", onDelete = ForeignKey.RESTRICT),
         indices = {@Index("categoryId")})
@@ -12,12 +14,14 @@ import androidx.room.PrimaryKey;
 public class Product {
     @PrimaryKey(autoGenerate = true)
     private int id;
+    @NotNull
     private String name;
     private String code;
     private int categoryId;
     private double buyPrice;
     private double sellPrice;
     private double quantity;
+    @NotNull
     private String unit;
     private double minStock;
     private boolean isActive;

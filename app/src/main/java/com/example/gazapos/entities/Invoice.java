@@ -5,6 +5,8 @@ import androidx.room.ForeignKey;
 import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
+import org.jetbrains.annotations.NotNull;
+
 @Entity(tableName = "invoice",
         foreignKeys = @ForeignKey(entity = Customer.class, parentColumns = "id", childColumns = "customerId", onDelete = ForeignKey.RESTRICT),
         indices = {@Index("customerId"),
@@ -13,13 +15,17 @@ import androidx.room.PrimaryKey;
 public class Invoice {
     @PrimaryKey(autoGenerate = true)
     private int id;
+    @NotNull
     private String number;
+    @NotNull
     private String dateTime;
     private Integer customerId;
     private double subtotal;
     private double discount;
     private double total;
+    @NotNull
     private String paymentMethod;
+    @NotNull
     private String status;
 
     public Invoice(String number, String dateTime, Integer customerId, double subtotal, double discount, double total, String paymentMethod, String status) {

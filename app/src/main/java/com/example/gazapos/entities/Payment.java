@@ -5,6 +5,8 @@ import androidx.room.ForeignKey;
 import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
+import org.jetbrains.annotations.NotNull;
+
 @Entity(tableName = "payment",
         foreignKeys = {@ForeignKey(entity = Invoice.class, parentColumns = "id", childColumns = "invoiceId"),
                        @ForeignKey(entity = Customer.class, parentColumns = "id", childColumns = "customerId", onDelete = ForeignKey.RESTRICT)},
@@ -16,10 +18,13 @@ public class Payment {
     private Integer invoiceId;
     private Integer customerId;
     private double amount;
+    @NotNull
     private String method;
     private String providerName;
     private String referenceNo;
+    @NotNull
     private String dateTime;
+    @NotNull
     private String type;
 
     public Payment(Integer invoiceId, Integer customerId, double amount, String method, String providerName, String referenceNo, String dateTime, String type) {
