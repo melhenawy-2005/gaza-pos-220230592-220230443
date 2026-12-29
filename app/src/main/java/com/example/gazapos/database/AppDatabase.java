@@ -5,6 +5,7 @@ import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
 
+import com.example.gazapos.MainActivity;
 import com.example.gazapos.daos.CategoryDao;
 import com.example.gazapos.daos.CustomerDao;
 import com.example.gazapos.daos.InvoiceDao;
@@ -31,6 +32,8 @@ import java.util.concurrent.Executors;
         exportSchema = false)
 
 public abstract class AppDatabase extends RoomDatabase {
+
+
     public abstract CategoryDao categoryDao();
     public abstract ProductDao productDao();
     public abstract CustomerDao customerDao();

@@ -23,5 +23,6 @@ import com.example.gazapos.entities.Category;
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
     }
 }
