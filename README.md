@@ -1,9 +1,3 @@
-<<<<<<< Updated upstream
-# gaza-pos-220230592-220230443
-Gaza Offline POS &amp; Debt Manager Application
-
-
-=======
 # Gaza POS & Debt Manager
 
 **An Offline Point of Sale and Debt Management Android Application for Small Shops in Gaza.**
@@ -50,12 +44,13 @@ The application uses a Navy & Gold visual identity to provide a professional, cl
 
 | Color | Hex Code | Usage |
 |---|---|---|
-| Royal Navy | `#142B50` | Primary color |
-| Gold | `#D9A441` | Accent color |
-| Ivory | `#FAF7F0` | Background |
-| Blue Gray | `#DCE3ED` | Secondary surfaces |
+| Navy | `#1B2A4A` | Primary color |
+| Dark Navy | `#0F172A` | Primary variant and status bar |
+| Gold | `#C89B3C` | Accent color |
+| Light Background | `#F8FAFC` | App background |
+| White | `#FFFFFF` | Surfaces and text on primary color |
 
-The interface is designed in Arabic with Right-to-Left (RTL) layout support.
+The user interface will be in Arabic with Right-to-Left (RTL) layout support.
 
 ---
 
@@ -103,7 +98,7 @@ The project includes 15 screens. Actual screenshots will be added as the corresp
 
 ## Database Design
 
-The application uses a local Room database consisting of seven main tables.
+The application uses a local Room database consisting of eight tables: the seven required tables and an additional `Merchant` table.
 
 ### Database Tables
 
@@ -115,7 +110,8 @@ The application uses a local Room database consisting of seven main tables.
 | Invoice | id, number, dateTime, customerId, subtotal, discount, total, paymentMethod, status |
 | InvoiceItem | id, invoiceId, productId, productName, quantity, unitPrice, buyPrice |
 | Payment | id, invoiceId, customerId, amount, method, providerName, referenceNo, dateTime, type |
-| StockMovement | id, productId, change, reason, dateTime |
+| StockMovement | id, productId, change, reason, dateTime, note |
+| Merchant | id, shopName, shopPhone, shopAddress, pinHash, merchantPhone, defaultMinStock, lowStockNotificationsEnabled |
 
 ### Database Relationships
 
@@ -133,6 +129,7 @@ The application uses a local Room database consisting of seven main tables.
 
 - `Invoice.customerId` can be null for sales without a registered customer.
 - `Payment.invoiceId` and `Payment.customerId` can be null depending on the payment type.
+- `Merchant` stores the shop information, PIN hash and app settings. It has no relationships with other tables.
 - Products are connected to invoices through `InvoiceItem`.
 - Multiple payments can be associated with one invoice to support split payments.
 
@@ -210,7 +207,7 @@ The following table describes the planned division of responsibilities. Implemen
 | Feature / Task | Responsible Member | Implementation Status |
 |---|---|---|
 | UI Design & Navigation | Both Members | In Progress |
-| Database Design & Room Foundation | Both Members | In Progress |
+| Database Design & Room Foundation | Both Members | Completed |
 | Dashboard | Both Members | Not Started |
 | Products & Categories | Maryam El Henawy | Not Started |
 | Stock Management | Maryam El Henawy | Not Started |
@@ -270,4 +267,3 @@ The final application APK will be attached to a GitHub Release named:
 
 **Gaza POS & Debt Manager**  
 *Making daily shop management easier, even offline.*
->>>>>>> Stashed changes

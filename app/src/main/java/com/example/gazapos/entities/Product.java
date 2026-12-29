@@ -1,5 +1,6 @@
 package com.example.gazapos.entities;
 
+import androidx.annotation.NonNull;
 import androidx.room.Entity;
 import androidx.room.ForeignKey;
 import androidx.room.Index;
@@ -14,14 +15,14 @@ import org.jetbrains.annotations.NotNull;
 public class Product {
     @PrimaryKey(autoGenerate = true)
     private int id;
-    @NotNull
+    @NonNull
     private String name;
     private String code;
     private int categoryId;
     private double buyPrice;
     private double sellPrice;
     private double quantity;
-    @NotNull
+    @NonNull
     private String unit;
     private double minStock;
     private boolean isActive;

@@ -1,5 +1,6 @@
 package com.example.gazapos.entities;
 
+import androidx.annotation.NonNull;
 import androidx.room.Entity;
 import androidx.room.ForeignKey;
 import androidx.room.Index;
@@ -15,17 +16,17 @@ import org.jetbrains.annotations.NotNull;
 public class Invoice {
     @PrimaryKey(autoGenerate = true)
     private int id;
-    @NotNull
+    @NonNull
     private String number;
-    @NotNull
+    @NonNull
     private String dateTime;
     private Integer customerId;
     private double subtotal;
     private double discount;
     private double total;
-    @NotNull
+    @NonNull
     private String paymentMethod;
-    @NotNull
+    @NonNull
     private String status;
 
     public Invoice(String number, String dateTime, Integer customerId, double subtotal, double discount, double total, String paymentMethod, String status) {

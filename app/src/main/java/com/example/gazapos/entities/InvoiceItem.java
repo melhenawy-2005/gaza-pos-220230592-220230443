@@ -1,5 +1,6 @@
 package com.example.gazapos.entities;
 
+import androidx.annotation.NonNull;
 import androidx.room.Entity;
 import androidx.room.ForeignKey;
 import androidx.room.Index;
@@ -17,7 +18,7 @@ public class InvoiceItem {
     private int id;
     private int invoiceId;
     private int productId;
-    @NotNull
+    @NonNull
     private String productName;
     private double quantity;
     private double unitPrice;

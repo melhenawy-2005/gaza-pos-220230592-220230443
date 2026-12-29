@@ -1,5 +1,6 @@
 package com.example.gazapos.entities;
 
+import androidx.annotation.NonNull;
 import androidx.room.Entity;
 import androidx.room.ForeignKey;
 import androidx.room.Index;
@@ -16,16 +17,18 @@ public class StockMovement {
     private int id;
     private int productId;
     private double change;
-    @NotNull
+    @NonNull
     private String reason;
-    @NotNull
+    @NonNull
     private String dateTime;
+    private String note;
 
-    public StockMovement(int productId, double change, String reason, String dateTime) {
+    public StockMovement(int productId, double change, String reason, String dateTime, String note) {
         this.productId = productId;
         this.change = change;
         this.reason = reason;
         this.dateTime = dateTime;
+        this.note = note;
     }
 
     public int getId() { return id; }
@@ -42,4 +45,7 @@ public class StockMovement {
 
     public String getDateTime() { return dateTime; }
     public void setDateTime(String dateTime) { this.dateTime = dateTime; }
+    public String getNote() { return note; }
+    public void setNote(String note) { this.note = note; }
+
 }

@@ -1,5 +1,6 @@
 package com.example.gazapos.entities;
 
+import androidx.annotation.NonNull;
 import androidx.room.Entity;
 import androidx.room.ForeignKey;
 import androidx.room.Index;
@@ -18,13 +19,13 @@ public class Payment {
     private Integer invoiceId;
     private Integer customerId;
     private double amount;
-    @NotNull
+    @NonNull
     private String method;
     private String providerName;
     private String referenceNo;
-    @NotNull
+    @NonNull
     private String dateTime;
-    @NotNull
+    @NonNull
     private String type;
 
     public Payment(Integer invoiceId, Integer customerId, double amount, String method, String providerName, String referenceNo, String dateTime, String type) {

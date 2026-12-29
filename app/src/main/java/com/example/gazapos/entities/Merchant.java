@@ -1,5 +1,6 @@
 package com.example.gazapos.entities;
 
+import androidx.annotation.NonNull;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
@@ -10,13 +11,13 @@ public class Merchant {
 
     @PrimaryKey(autoGenerate = true)
     private int id;
-    @NotNull
+    @NonNull
     private String shopName;
     private String shopPhone;
     private String shopAddress;
-    @NotNull
+    @NonNull
     private String pinHash;
-    @NotNull
+    @NonNull
     private String merchantPhone;
     private double defaultMinStock;
     private boolean lowStockNotificationsEnabled;

@@ -1,5 +1,6 @@
 package com.example.gazapos.entities;
 
+import androidx.annotation.NonNull;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
@@ -9,7 +10,7 @@ import org.jetbrains.annotations.NotNull;
 public class Customer {
     @PrimaryKey(autoGenerate = true)
     private int id;
-    @NotNull
+    @NonNull
     private String name;
     private String phone;
     private String notes;
