@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">Gaza POS</string>
+    <string name="splash_subtitle">&amp; Debt Manager</string>
+    <string name="loading">جاري التحميل…</string>
 </resources>

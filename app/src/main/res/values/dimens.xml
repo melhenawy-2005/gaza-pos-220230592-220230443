@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="splash_top">100dp</dimen>
+    <dimen name="splash_logo">170dp</dimen>
+    <dimen name="splash_progress">44dp</dimen>
+    <dimen name="splash_progress_top">28dp</dimen>
+    <dimen name="text_splash_title">42sp</dimen>
+    <dimen name="text_splash_subtitle">18sp</dimen>
+    <dimen name="text_small">14sp</dimen>
+</resources>
