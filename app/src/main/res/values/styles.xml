@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="GazaPOS.ToolbarTitle" parent="TextAppearance.MaterialComponents.Headline6">
+        <item name="android:textSize">@dimen/text_toolbar</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/cairo_family</item>
+        <item name="fontFamily">@font/cairo_family</item>
+    </style>
+    <style name="GazaPOS.NavText" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textSize">@dimen/text_nav</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/cairo_family</item>
+        <item name="fontFamily">@font/cairo_family</item>
+    </style>
+    <style name="GazaPOS.DrawerText" parent="GazaPOS.NavText">
+        <item name="android:textSize">@dimen/text_title</item>
+    </style>
+</resources>

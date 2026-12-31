@@ -12,4 +12,22 @@
     <dimen name="radius_l">14dp</dimen>
     <dimen name="stroke">1dp</dimen>
     <dimen name="card_elevation">1dp</dimen>
+    <dimen name="text_toolbar">19sp</dimen>
+    <dimen name="touch_size">48dp</dimen>
+    <dimen name="bottom_bar">74dp</dimen>
+    <dimen name="radius_bar">20dp</dimen>
+    <dimen name="icon_nav">22dp</dimen>
+    <dimen name="text_nav">11sp</dimen>
+    <dimen name="sale_button">60dp</dimen>
+    <dimen name="sale_button_bottom">24dp</dimen>
+    <dimen name="sale_button_stroke">3dp</dimen>
+    <dimen name="drawer_width">310dp</dimen>
+    <dimen name="drawer_logo">120dp</dimen>
+    <dimen name="drawer_top">32dp</dimen>
+    <dimen name="text_drawer_title">26sp</dimen>
+    <dimen name="drawer_wave">56dp</dimen>
+    <dimen name="drawer_item_padding">28dp</dimen>
+    <dimen name="drawer_icon_padding">18dp</dimen>
+    <dimen name="text_title">16sp</dimen>
+    <dimen name="text_header">17sp</dimen>
 </resources>

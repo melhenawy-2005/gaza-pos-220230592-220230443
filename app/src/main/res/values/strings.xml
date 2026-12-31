@@ -2,4 +2,19 @@
     <string name="app_name">Gaza POS</string>
     <string name="splash_subtitle">&amp; Debt Manager</string>
     <string name="loading">جاري التحميل…</string>
+    <string name="dashboard">لوحة التحكم</string>
+    <string name="notifications">الإشعارات</string>
+    <string name="nav_home">الرئيسية</string>
+    <string name="products">المنتجات</string>
+    <string name="new_sale">بيع جديد</string>
+    <string name="customers">الزبائن</string>
+    <string name="invoices">الفواتير</string>
+    <string name="categories">التصنيفات</string>
+    <string name="customers_debts">الزبائن والديون</string>
+    <string name="reports">التقارير</string>
+    <string name="settings">الإعدادات</string>
+    <string name="coming_soon">هذه الشاشة قيد التطوير</string>
+    <string name="drawer_open">فتح القائمة</string>
+    <string name="drawer_close">إغلاق القائمة</string>
+    <string name="back">رجوع</string>
 </resources>
