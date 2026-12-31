@@ -2,11 +2,12 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layoutDirection="rtl"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
     <ImageView
-        android:id="@+id/imgBackground"
+        android:id="@+id/backgroundIv"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:importantForAccessibility="no"
@@ -18,7 +19,7 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <ImageView
-        android:id="@+id/imgLogo"
+        android:id="@+id/logoIv"
         android:layout_width="@dimen/splash_logo"
         android:layout_height="@dimen/splash_logo"
         android:layout_marginTop="@dimen/splash_top"
@@ -29,7 +30,7 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
-        android:id="@+id/tvTitle"
+        android:id="@+id/titleTv"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/app_name"
@@ -38,10 +39,10 @@
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/imgLogo" />
+        app:layout_constraintTop_toBottomOf="@id/logoIv" />
 
     <TextView
-        android:id="@+id/tvSubtitle"
+        android:id="@+id/subtitleTv"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/splash_subtitle"
@@ -50,20 +51,20 @@
         android:textSize="@dimen/text_splash_subtitle"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvTitle" />
+        app:layout_constraintTop_toBottomOf="@id/titleTv" />
 
     <ProgressBar
-        android:id="@+id/progress"
+        android:id="@+id/loadingPb"
         android:layout_width="@dimen/splash_progress"
         android:layout_height="@dimen/splash_progress"
         android:layout_marginTop="@dimen/splash_progress_top"
         android:indeterminateTint="@color/accent_gold_bright"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvSubtitle" />
+        app:layout_constraintTop_toBottomOf="@id/subtitleTv" />
 
     <TextView
-        android:id="@+id/tvLoading"
+        android:id="@+id/loadingTv"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/loading"
@@ -71,6 +72,6 @@
         android:textSize="@dimen/text_small"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/progress" />
+        app:layout_constraintTop_toBottomOf="@id/loadingPb" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
