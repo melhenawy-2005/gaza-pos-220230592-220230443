@@ -1,0 +1,249 @@
+package com.example.gazapos.repositories;
+
+import android.app.Application;
+
+import androidx.lifecycle.LiveData;
+
+import com.example.gazapos.daos.CategoryDao;
+import com.example.gazapos.daos.CustomerDao;
+import com.example.gazapos.daos.InvoiceDao;
+import com.example.gazapos.daos.InvoiceItemDao;
+import com.example.gazapos.daos.MerchantDao;
+import com.example.gazapos.daos.PaymentDao;
+import com.example.gazapos.daos.ProductDao;
+import com.example.gazapos.daos.StockMovementDao;
+import com.example.gazapos.database.AppDatabase;
+import com.example.gazapos.entities.Category;
+import com.example.gazapos.entities.Customer;
+import com.example.gazapos.entities.Invoice;
+import com.example.gazapos.entities.InvoiceItem;
+import com.example.gazapos.entities.Merchant;
+import com.example.gazapos.entities.Payment;
+import com.example.gazapos.entities.Product;
+import com.example.gazapos.entities.StockMovement;
+
+import java.util.List;
+
+public class MyRepository {
+
+    private CategoryDao categoryDao;
+    private ProductDao productDao;
+    private CustomerDao customerDao;
+    private InvoiceDao invoiceDao;
+    private InvoiceItemDao invoiceItemDao;
+    private PaymentDao paymentDao;
+    private StockMovementDao stockMovementDao;
+    private MerchantDao merchantDao;
+
+    public MyRepository(Application application) {
+        AppDatabase db = AppDatabase.getDatabase(application);
+        categoryDao = db.categoryDao();
+        productDao = db.productDao();
+        customerDao = db.customerDao();
+        invoiceDao = db.invoiceDao();
+        invoiceItemDao = db.invoiceItemDao();
+        paymentDao = db.paymentDao();
+        stockMovementDao = db.stockMovementDao();
+        merchantDao = db.merchantDao();
+    }
+
+    public void insertCategory(Category category) {
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            categoryDao.insert(category);
+        });
+    }
+
+    public void updateCategory(Category category) {
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            categoryDao.update(category);
+        });
+    }
+
+    public void deleteCategory(Category category) {
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            categoryDao.delete(category);
+        });
+    }
+
+    public LiveData<List<Category>> getAllCategories() {
+        return categoryDao.getAllCategories();
+    }
+
+    public LiveData<Category> getCategoryById(int id) {
+        return categoryDao.getCategoryById(id);
+    }
+
+    public void insertProduct(Product product) {
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            productDao.insert(product);
+        });
+    }
+
+    public void updateProduct(Product product) {
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            productDao.update(product);
+        });
+    }
+
+    public void deleteProduct(Product product) {
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            productDao.delete(product);
+        });
+    }
+
+    public LiveData<List<Product>> getAllProducts() {
+        return productDao.getAllProducts();
+    }
+
+    public LiveData<Product> getProductById(int id) {
+        return productDao.getProductById(id);
+    }
+
+    public void insertCustomer(Customer customer) {
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            customerDao.insert(customer);
+        });
+    }
+
+    public void updateCustomer(Customer customer) {
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            customerDao.update(customer);
+        });
+    }
+
+    public void deleteCustomer(Customer customer) {
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            customerDao.delete(customer);
+        });
+    }
+
+    public LiveData<List<Customer>> getAllCustomers() {
+        return customerDao.getAllCustomers();
+    }
+
+    public LiveData<Customer> getCustomerById(int id) {
+        return customerDao.getCustomerById(id);
+    }
+
+    public void insertInvoice(Invoice invoice) {
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            invoiceDao.insert(invoice);
+        });
+    }
+
+    public void updateInvoice(Invoice invoice) {
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            invoiceDao.update(invoice);
+        });
+    }
+
+    public void deleteInvoice(Invoice invoice) {
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            invoiceDao.delete(invoice);
+        });
+    }
+
+    public LiveData<List<Invoice>> getAllInvoices() {
+        return invoiceDao.getAllInvoices();
+    }
+
+    public LiveData<Invoice> getInvoiceById(int id) {
+        return invoiceDao.getInvoiceById(id);
+    }
+
+    public void insertInvoiceItem(InvoiceItem invoiceItem) {
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            invoiceItemDao.insert(invoiceItem);
+        });
+    }
+
+    public void updateInvoiceItem(InvoiceItem invoiceItem) {
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            invoiceItemDao.update(invoiceItem);
+        });
+    }
+
+    public void deleteInvoiceItem(InvoiceItem invoiceItem) {
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            invoiceItemDao.delete(invoiceItem);
+        });
+    }
+
+    public LiveData<List<InvoiceItem>> getItemsByInvoiceId(int invoiceId) {
+        return invoiceItemDao.getItemsByInvoiceId(invoiceId);
+    }
+
+    public void insertPayment(Payment payment) {
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            paymentDao.insert(payment);
+        });
+    }
+
+    public void updatePayment(Payment payment) {
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            paymentDao.update(payment);
+        });
+    }
+
+    public void deletePayment(Payment payment) {
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            paymentDao.delete(payment);
+        });
+    }
+
+    public LiveData<List<Payment>> getAllPayments() {
+        return paymentDao.getAllPayments();
+    }
+
+    public LiveData<Payment> getPaymentById(int id) {
+        return paymentDao.getPaymentById(id);
+    }
+
+    public void insertStockMovement(StockMovement stockMovement) {
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            stockMovementDao.insert(stockMovement);
+        });
+    }
+
+    public void updateStockMovement(StockMovement stockMovement) {
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            stockMovementDao.update(stockMovement);
+        });
+    }
+
+    public void deleteStockMovement(StockMovement stockMovement) {
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            stockMovementDao.delete(stockMovement);
+        });
+    }
+
+    public LiveData<List<StockMovement>> getAllStockMovements() {
+        return stockMovementDao.getAllStockMovements();
+    }
+
+    public LiveData<StockMovement> getStockMovementById(int id) {
+        return stockMovementDao.getStockMovementById(id);
+    }
+
+    public void insertMerchant(Merchant merchant) {
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            merchantDao.insert(merchant);
+        });
+    }
+
+    public void updateMerchant(Merchant merchant) {
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            merchantDao.update(merchant);
+        });
+    }
+
+    public void deleteMerchant(Merchant merchant) {
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            merchantDao.delete(merchant);
+        });
+    }
+
+    public LiveData<Merchant> getMerchant() {
+        return merchantDao.getMerchant();
+    }
+}
