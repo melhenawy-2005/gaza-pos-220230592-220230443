@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layoutDirection="rtl"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_light">
+
+    <ImageView
+        style="@style/GazaPOS.Wave"
+        android:src="@drawable/bg_wave" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/screen_padding">
+
+            <Button
+                android:id="@+id/importBt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/import_contact" />
+
+            <TextView
+                android:id="@+id/nameLabelTv"
+                style="@style/GazaPOS.Label"
+                android:layout_marginTop="@dimen/space_m"
+                android:labelFor="@id/nameEt"
+                android:text="@string/label_name" />
+
+            <EditText
+                android:id="@+id/nameEt"
+                style="@style/GazaPOS.Input"
+                android:hint="@string/hint_customer_name"
+                android:importantForAutofill="no"
+                android:inputType="textPersonName"
+                android:maxLength="50" />
+
+            <TextView
+                android:id="@+id/phoneLabelTv"
+                style="@style/GazaPOS.Label"
+                android:layout_marginTop="@dimen/space_m"
+                android:labelFor="@id/phoneEt"
+                android:text="@string/label_phone" />
+
+            <EditText
+                android:id="@+id/phoneEt"
+                style="@style/GazaPOS.Input"
+                android:hint="@string/hint_phone"
+                android:importantForAutofill="no"
+                android:inputType="phone"
+                android:maxLength="10"
+                android:textDirection="ltr" />
+
+            <TextView
+                android:id="@+id/notesLabelTv"
+                style="@style/GazaPOS.Label"
+                android:layout_marginTop="@dimen/space_m"
+                android:labelFor="@id/notesEt"
+                android:text="@string/label_notes" />
+
+            <EditText
+                android:id="@+id/notesEt"
+                style="@style/GazaPOS.Input"
+                android:hint="@string/hint_notes"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:maxLength="200" />
+
+            <Button
+                android:id="@+id/saveBt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_m"
+                android:text="@string/save" />
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

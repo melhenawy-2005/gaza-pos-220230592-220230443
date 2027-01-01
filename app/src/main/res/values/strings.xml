@@ -53,4 +53,11 @@
     <string name="customer_name">اسم الزبون</string>
     <string name="customer_phone">رقم الجوال</string>
     <string name="default_debt">0 ₪</string>
+    <string name="import_contact">استيراد من جهات الاتصال</string>
+    <string name="label_name">الاسم</string>
+    <string name="label_phone">رقم الهاتف</string>
+    <string name="label_notes">ملاحظات</string>
+    <string name="hint_customer_name">أدخل اسم الزبون</string>
+    <string name="hint_phone">059xxxxxxx</string>
+    <string name="hint_notes">أدخل ملاحظات عن الزبون</string>
 </resources>
