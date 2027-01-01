@@ -57,7 +57,7 @@ public class CustomersAdapter extends RecyclerView.Adapter<CustomersAdapter.Cust
                 ColorStateList.valueOf(ContextCompat.getColor(context, color)));
 
         double debt = customer.getDebtBalance();
-        binding.debtTv.setText(context.getString(R.string.money, moneyFormat.format(debt)));
+        binding.debtTv.setText(context.getString(R.string.mongit add .ey, moneyFormat.format(debt)));
         if (debt > 0) {
             binding.debtTv.setTextColor(ContextCompat.getColor(context, R.color.status_danger));
         } else {

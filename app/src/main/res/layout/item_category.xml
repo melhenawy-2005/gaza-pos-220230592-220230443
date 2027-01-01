@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layoutDirection="rtl"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/space_s">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/card_padding">
+
+        <ImageView
+            android:id="@+id/categoryIcon"
+            style="@style/GazaPOS.Icon"
+            android:src="@drawable/ic_categories"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/accent_gold" />
+
+        <TextView
+            android:id="@+id/categoryNameTv"
+            style="@style/GazaPOS.Title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/category_name"
+            android:layout_marginStart="@dimen/card_padding"
+            android:layout_marginEnd="@dimen/space_s"
+            android:textAlignment="viewStart"
+            app:layout_constraintBottom_toTopOf="@id/categoryCountTv"
+            app:layout_constraintEnd_toStartOf="@id/editIcon"
+            app:layout_constraintStart_toEndOf="@id/categoryIcon"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/categoryCountTv"
+            style="@style/GazaPOS.Sub"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/default_product_count"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@id/categoryNameTv"
+            app:layout_constraintStart_toStartOf="@id/categoryNameTv"
+            app:layout_constraintTop_toBottomOf="@id/categoryNameTv" />
+
+        <ImageButton
+            android:id="@+id/editIcon"
+            android:layout_width="@dimen/touch_size"
+            android:layout_height="@dimen/touch_size"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/edit"
+            android:src="@drawable/ic_edit"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/deleteIcon"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageButton
+            android:id="@+id/deleteIcon"
+            android:layout_width="@dimen/touch_size"
+            android:layout_height="@dimen/touch_size"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/delete"
+            android:src="@drawable/ic_delete"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/status_danger" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

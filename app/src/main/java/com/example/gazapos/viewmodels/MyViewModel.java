@@ -7,6 +7,7 @@ import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 
 import com.example.gazapos.entities.Category;
+import com.example.gazapos.entities.CategoryWithCount;
 import com.example.gazapos.entities.Customer;
 import com.example.gazapos.entities.Invoice;
 import com.example.gazapos.entities.InvoiceItem;
@@ -35,8 +36,16 @@ public class MyViewModel extends AndroidViewModel {
         repository.updateCategory(category);
     }
 
-    public void deleteCategory(Category category) {
-        repository.deleteCategory(category);
+    public LiveData<Boolean> saveCategory(Category category) {
+        return repository.saveCategory(category);
+    }
+
+    public LiveData<Boolean> deleteCategory(Category category) {
+        return repository.deleteCategory(category);
+    }
+
+    public LiveData<List<CategoryWithCount>> searchCategories(String search) {
+        return repository.searchCategories(search);
     }
 
     public LiveData<List<Category>> getAllCategories() {

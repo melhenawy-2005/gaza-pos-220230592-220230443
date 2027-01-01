@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="390dp"
+    android:height="190dp"
+    android:viewportWidth="390"
+    android:viewportHeight="190">
+    <path
+        android:fillAlpha="0.35"
+        android:pathData="M0,62C45,45 85,60 130,92S235,130 290,88 360,25 390,18V190H0z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endColor="@color/wave_end"
+                android:endX="390"
+                android:startColor="@color/wave_start"
+                android:startX="0"
+                android:type="linear" />
+        </aapt:attr>
+    </path>
+    <path
+        android:fillAlpha="0.55"
+        android:pathData="M0,92C55,70 105,100 165,128S270,140 318,100 368,62 390,56V190H0z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endColor="@color/wave_end"
+                android:endX="390"
+                android:startColor="@color/wave_start"
+                android:startX="0"
+                android:type="linear" />
+        </aapt:attr>
+    </path>
+    <path
+        android:fillAlpha="0.85"
+        android:pathData="M0,130C70,108 130,150 210,162S335,140 390,100V190H0z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endColor="@color/wave_end"
+                android:endX="390"
+                android:startColor="@color/wave_start"
+                android:startX="0"
+                android:type="linear" />
+        </aapt:attr>
+    </path>
+</vector>
