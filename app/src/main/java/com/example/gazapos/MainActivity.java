@@ -19,6 +19,7 @@ import androidx.fragment.app.FragmentManager;
 
 import com.example.gazapos.activities.BaseActivity;
 import com.example.gazapos.databinding.ActivityMainBinding;
+import com.example.gazapos.fragments.CategoriesFragment;
 import com.example.gazapos.fragments.OnFragmentListener;
 import com.example.gazapos.fragments.PlaceholderFragment;
 import com.google.android.material.navigation.NavigationView;
@@ -156,7 +157,7 @@ public class MainActivity extends BaseActivity
             return PlaceholderFragment.newInstance(R.string.products);
         }
         if (id == R.id.categoriesItem) {
-            return PlaceholderFragment.newInstance(R.string.categories);
+            return new CategoriesFragment();
         }
         if (id == R.id.saleItem) {
             return PlaceholderFragment.newInstance(R.string.new_sale);

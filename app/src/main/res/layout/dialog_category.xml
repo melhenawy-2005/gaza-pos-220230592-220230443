@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layoutDirection="rtl"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="@dimen/dialog_padding"
+    android:paddingTop="@dimen/space_s">
+
+    <TextView
+        android:id="@+id/nameLabelTv"
+        style="@style/GazaPOS.Label"
+        android:layout_width="0dp"
+        android:labelFor="@id/nameEt"
+        android:text="@string/category_name"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <EditText
+        android:id="@+id/nameEt"
+        style="@style/GazaPOS.Input"
+        android:layout_width="0dp"
+        android:hint="@string/hint_category_name"
+        android:importantForAutofill="no"
+        android:inputType="text"
+        android:maxLength="40"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/nameLabelTv" />
+</androidx.constraintlayout.widget.ConstraintLayout>

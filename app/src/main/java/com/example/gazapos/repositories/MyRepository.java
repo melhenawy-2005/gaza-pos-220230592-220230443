@@ -1,8 +1,10 @@
 package com.example.gazapos.repositories;
 
 import android.app.Application;
+import android.database.sqlite.SQLiteConstraintException;
 
 import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
 
 import com.example.gazapos.daos.CategoryDao;
 import com.example.gazapos.daos.CustomerDao;
@@ -14,6 +16,7 @@ import com.example.gazapos.daos.ProductDao;
 import com.example.gazapos.daos.StockMovementDao;
 import com.example.gazapos.database.AppDatabase;
 import com.example.gazapos.entities.Category;
+import com.example.gazapos.entities.CategoryWithCount;
 import com.example.gazapos.entities.Customer;
 import com.example.gazapos.entities.Invoice;
 import com.example.gazapos.entities.InvoiceItem;
@@ -59,10 +62,29 @@ public class MyRepository {
         });
     }
 
-    public void deleteCategory(Category category) {
+    public LiveData<Boolean> saveCategory(Category category) {
+        MutableLiveData<Boolean> result = new MutableLiveData<>();
         AppDatabase.databaseWriteExecutor.execute(() -> {
-            categoryDao.delete(category);
+            result.postValue(categoryDao.saveIfUnique(category));
         });
+        return result;
+    }
+
+    public LiveData<Boolean> deleteCategory(Category category) {
+        MutableLiveData<Boolean> result = new MutableLiveData<>();
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            try {
+                categoryDao.delete(category);
+                result.postValue(true);
+            } catch (SQLiteConstraintException e) {
+                result.postValue(false);
+            }
+        });
+        return result;
+    }
+
+    public LiveData<List<CategoryWithCount>> searchCategories(String search) {
+        return categoryDao.searchWithCount(search);
     }
 
     public LiveData<List<Category>> getAllCategories() {

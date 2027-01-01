@@ -15,4 +15,51 @@
     <style name="GazaPOS.DrawerText" parent="GazaPOS.NavText">
         <item name="android:textSize">@dimen/text_title</item>
     </style>
+    <style name="GazaPOS.Wave" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/wave_height</item>
+        <item name="android:layout_gravity">bottom</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:scaleType">fitXY</item>
+    </style>
+    <style name="GazaPOS.Input.Search">
+        <item name="android:drawableStart">@drawable/ic_search</item>
+        <item name="android:drawablePadding">@dimen/space_s</item>
+        <item name="android:inputType">text</item>
+        <item name="android:imeOptions">actionSearch</item>
+    </style>
+    <style name="GazaPOS.Input" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/input_height</item>
+        <item name="android:background">@drawable/bg_input</item>
+        <item name="android:paddingStart">@dimen/space_m</item>
+        <item name="android:paddingEnd">@dimen/space_m</item>
+        <item name="android:textSize">@dimen/text_title</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:maxLines">1</item>
+    </style>
+    <style name="GazaPOS.Icon" parent="">
+        <item name="android:layout_width">@dimen/icon_box</item>
+        <item name="android:layout_height">@dimen/icon_box</item>
+        <item name="android:background">@drawable/bg_icon</item>
+        <item name="android:padding">@dimen/icon_padding</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+    <style name="GazaPOS.Title" parent="">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">@dimen/text_title</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="GazaPOS.Sub" parent="">
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">@dimen/text_sub</item>
+    </style>
+    <style name="GazaPOS.Label" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/space_s</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">@dimen/text_small</item>
+        <item name="android:textStyle">bold</item>
+    </style>
 </resources>
