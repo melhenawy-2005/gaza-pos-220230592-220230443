@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layoutDirection="rtl"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
@@ -9,8 +9,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:clipToPadding="false"
-        android:paddingTop="@dimen/item_gap"
-        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+        android:paddingTop="@dimen/item_gap" />
 
     <TextView
         android:id="@+id/emptyTv"
@@ -19,6 +18,7 @@
         android:layout_gravity="center"
         android:gravity="center"
         android:padding="@dimen/screen_padding"
+        android:text="@string/no_customers"
         android:textColor="@color/text_secondary"
         android:textSize="@dimen/text_row_title"
         android:visibility="gone" />

@@ -143,6 +143,10 @@ public class MyRepository {
         return customerDao.getAllCustomers();
     }
 
+    public LiveData<List<Customer>> getCustomersWithDebt() {
+        return customerDao.getCustomersWithDebt();
+    }
+
     public LiveData<Customer> getCustomerById(int id) {
         return customerDao.getCustomerById(id);
     }

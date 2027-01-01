@@ -92,6 +92,10 @@ public class MyViewModel extends AndroidViewModel {
         return repository.getAllCustomers();
     }
 
+    public LiveData<List<Customer>> getCustomersWithDebt() {
+        return repository.getCustomersWithDebt();
+    }
+
     public LiveData<Customer> getCustomerById(int id) {
         return repository.getCustomerById(id);
     }

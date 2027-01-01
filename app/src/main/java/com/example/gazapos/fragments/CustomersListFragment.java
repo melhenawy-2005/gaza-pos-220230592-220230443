@@ -9,11 +9,12 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import com.example.gazapos.R;
 import com.example.gazapos.adapters.CustomersAdapter;
 import com.example.gazapos.databinding.FragmentCustomersListBinding;
 import com.example.gazapos.entities.Customer;
-import com.example.gazapos.viewmodels.CustomerViewModel;
+import com.example.gazapos.viewmodels.MyViewModel;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -50,8 +51,9 @@ public class CustomersListFragment extends Fragment {
 
         CustomersAdapter adapter = new CustomersAdapter(new ArrayList<>());
         binding.customersRv.setAdapter(adapter);
+        binding.customersRv.setLayoutManager(new LinearLayoutManager(requireContext()));
 
-        CustomerViewModel viewModel = new ViewModelProvider(this).get(CustomerViewModel.class);
+        MyViewModel viewModel = new ViewModelProvider(this).get(MyViewModel.class);
         LiveData<List<Customer>> customers;
         if (debtors) {
             customers = viewModel.getCustomersWithDebt();

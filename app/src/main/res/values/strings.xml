@@ -49,4 +49,8 @@
     <string name="no_customers">لا يوجد زبائن بعد، أضف أول زبون</string>
     <string name="no_debtors">لا يوجد زبائن عليهم ديون</string>
     <string name="money">%1$s ₪</string>
+    <string name="customer_letter">أ</string>
+    <string name="customer_name">اسم الزبون</string>
+    <string name="customer_phone">رقم الجوال</string>
+    <string name="default_debt">0 ₪</string>
 </resources>
