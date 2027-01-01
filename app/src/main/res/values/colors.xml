@@ -19,4 +19,8 @@
         <color name="splash_start">#2C4574</color>
         <color name="splash_center">#1B2C52</color>
         <color name="splash_end">#0F1B36</color>
+        <color name="avatar_gold">#DDA43A</color>
+        <color name="avatar_orange">#D9772B</color>
+        <color name="avatar_green">#2F7D55</color>
+        <color name="tab_line">#EDE6DA</color>
 </resources>
