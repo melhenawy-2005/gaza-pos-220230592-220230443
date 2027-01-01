@@ -5,16 +5,18 @@ import androidx.room.Dao;
 import androidx.room.Delete;
 import androidx.room.Insert;
 import androidx.room.Query;
+import androidx.room.Transaction;
 import androidx.room.Update;
 
 import com.example.gazapos.entities.Product;
+import com.example.gazapos.entities.StockMovement;
 
 import java.util.List;
 
 @Dao
 public interface ProductDao {
     @Insert
-    void insert(Product product);
+    long insert(Product product);
     @Update
     void update(Product product);
     @Delete
@@ -35,4 +37,40 @@ public interface ProductDao {
     LiveData<List<Product>> searchActiveProducts(String searchQuery);
     @Query("SELECT * FROM Product WHERE code = :code LIMIT 1")
     LiveData<Product> getProductByCode(String code);
+
+    @Query("SELECT * FROM Product WHERE id = :id")
+    Product findById(int id);
+    @Query("SELECT COUNT(*) FROM Product WHERE code = :code AND id != :id")
+    int countOthersWithCode(String code, int id);
+    @Insert
+    void insertMovement(StockMovement movement);
+
+    @Transaction
+    default boolean addProduct(Product product, String dateTime, String note) {
+        if (countOthersWithCode(product.getCode(), 0) > 0) {
+            return false;
+        }
+        int id = (int) insert(product);
+        if (product.getQuantity() > 0) {
+            insertMovement(new StockMovement(id, product.getQuantity(),
+                    StockMovement.RESTOCK, dateTime, note));
+        }
+        return true;
+    }
+
+    @Transaction
+    default boolean editProduct(Product product) {
+        if (countOthersWithCode(product.getCode(), product.getId()) > 0) {
+            return false;
+        }
+        Product old = findById(product.getId());
+        product.setQuantity(old.getQuantity());
+        product.setActive(old.isActive());
+        update(product);
+        return true;
+    }
+
+    default boolean canUseUnit(int id, String unit) {
+        return Product.KG.equals(unit) || findById(id).getQuantity() % 1 == 0;
+    }
 }

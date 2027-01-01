@@ -13,6 +13,8 @@ import org.jetbrains.annotations.NotNull;
         indices = {@Index("productId")})
 
 public class StockMovement {
+    public static final String RESTOCK = "RESTOCK";
+
     @PrimaryKey(autoGenerate = true)
     private int id;
     private int productId;

@@ -29,6 +29,10 @@ import java.util.List;
 
 public class MyRepository {
 
+    public static final int SAVED = 0;
+    public static final int CODE_EXISTS = 1;
+    public static final int UNIT_NOT_ALLOWED = 2;
+
     private CategoryDao categoryDao;
     private ProductDao productDao;
     private CustomerDao customerDao;
@@ -111,6 +115,29 @@ public class MyRepository {
         AppDatabase.databaseWriteExecutor.execute(() -> {
             productDao.delete(product);
         });
+    }
+
+    public LiveData<Integer> addProduct(Product product, String dateTime, String note) {
+        MutableLiveData<Integer> result = new MutableLiveData<>();
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            boolean saved = productDao.addProduct(product, dateTime, note);
+            result.postValue(saved ? SAVED : CODE_EXISTS);
+        });
+        return result;
+    }
+
+    public LiveData<Integer> editProduct(Product product) {
+        MutableLiveData<Integer> result = new MutableLiveData<>();
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            if (!productDao.canUseUnit(product.getId(), product.getUnit())) {
+                result.postValue(UNIT_NOT_ALLOWED);
+            } else if (productDao.editProduct(product)) {
+                result.postValue(SAVED);
+            } else {
+                result.postValue(CODE_EXISTS);
+            }
+        });
+        return result;
     }
 
     public LiveData<List<Product>> getAllProducts() {

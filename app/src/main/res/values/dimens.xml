@@ -50,4 +50,8 @@
     <dimen name="avatar_size">44dp</dimen>
     <dimen name="text_row_title">15sp</dimen>
     <dimen name="text_row_sub">12sp</dimen>
+    <dimen name="icon_arrow">24dp</dimen>
+    <dimen name="radius_badge">8dp</dimen>
+    <dimen name="icon_small">18dp</dimen>
+    <dimen name="add_button_bottom">24dp</dimen>
 </resources>

@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layoutDirection="rtl"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_light">
+
+    <ImageView
+        style="@style/GazaPOS.Wave"
+        android:src="@drawable/bg_wave"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/space_m">
+
+            <TextView
+                android:id="@+id/nameLabelTv"
+                style="@style/GazaPOS.Label"
+                android:layout_width="0dp"
+                android:labelFor="@id/nameEt"
+                android:text="@string/product_name"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <EditText
+                android:id="@+id/nameEt"
+                style="@style/GazaPOS.Input"
+                android:layout_width="0dp"
+                android:hint="@string/hint_product_name"
+                android:inputType="text"
+                android:maxLength="60"
+                android:importantForAutofill="no"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/nameLabelTv" />
+
+            <TextView
+                android:id="@+id/codeLabelTv"
+                style="@style/GazaPOS.Label"
+                android:layout_width="0dp"
+                android:labelFor="@id/codeEt"
+                android:text="@string/product_code"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/nameEt" />
+
+            <EditText
+                android:id="@+id/codeEt"
+                style="@style/GazaPOS.Input"
+                android:layout_width="0dp"
+                android:hint="@string/optional"
+                android:inputType="text"
+                android:maxLength="60"
+                android:importantForAutofill="no"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/codeLabelTv" />
+
+            <TextView
+                android:id="@+id/categoryLabelTv"
+                style="@style/GazaPOS.Label"
+                android:layout_width="0dp"
+                android:labelFor="@id/categorySp"
+                android:text="@string/category"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/codeEt" />
+
+            <Spinner
+                android:id="@+id/categorySp"
+                style="@style/GazaPOS.Input.Spinner"
+                android:layout_width="0dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/categoryLabelTv" />
+
+            <Button
+                android:id="@+id/newCategoryBt"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/add_category"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/categorySp" />
+
+            <TextView
+                android:id="@+id/buyPriceLabelTv"
+                style="@style/GazaPOS.Label"
+                android:layout_width="0dp"
+                android:labelFor="@id/buyPriceEt"
+                android:text="@string/buy_price"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/newCategoryBt" />
+
+            <EditText
+                android:id="@+id/buyPriceEt"
+                style="@style/GazaPOS.Input.Number"
+                android:layout_width="0dp"
+                android:hint="@string/currency"
+                android:importantForAutofill="no"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/buyPriceLabelTv" />
+
+            <TextView
+                android:id="@+id/sellPriceLabelTv"
+                style="@style/GazaPOS.Label"
+                android:layout_width="0dp"
+                android:labelFor="@id/sellPriceEt"
+                android:text="@string/sell_price"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/buyPriceEt" />
+
+            <EditText
+                android:id="@+id/sellPriceEt"
+                style="@style/GazaPOS.Input.Number"
+                android:layout_width="0dp"
+                android:hint="@string/currency"
+                android:importantForAutofill="no"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/sellPriceLabelTv" />
+
+            <TextView
+                android:id="@+id/quantityLabelTv"
+                style="@style/GazaPOS.Label"
+                android:layout_width="0dp"
+                android:labelFor="@id/quantityEt"
+                android:text="@string/quantity"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/sellPriceEt" />
+
+            <EditText
+                android:id="@+id/quantityEt"
+                style="@style/GazaPOS.Input.Number"
+                android:layout_width="0dp"
+                android:hint="@string/hint_quantity"
+                android:importantForAutofill="no"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/quantityLabelTv" />
+
+            <androidx.constraintlayout.widget.Group
+                android:id="@+id/quantityGroup"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:constraint_referenced_ids="quantityLabelTv,quantityEt" />
+
+            <TextView
+                android:id="@+id/unitLabelTv"
+                style="@style/GazaPOS.Label"
+                android:layout_width="0dp"
+                android:labelFor="@id/unitSp"
+                android:text="@string/unit"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/quantityEt" />
+
+            <Spinner
+                android:id="@+id/unitSp"
+                style="@style/GazaPOS.Input.Spinner"
+                android:layout_width="0dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/unitLabelTv" />
+
+            <TextView
+                android:id="@+id/minStockLabelTv"
+                style="@style/GazaPOS.Label"
+                android:layout_width="0dp"
+                android:labelFor="@id/minStockEt"
+                android:text="@string/min_stock"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/unitSp" />
+
+            <EditText
+                android:id="@+id/minStockEt"
+                style="@style/GazaPOS.Input.Number"
+                android:layout_width="0dp"
+                android:hint="@string/hint_min_stock"
+                android:importantForAutofill="no"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/minStockLabelTv" />
+
+            <Button
+                android:id="@+id/saveBt"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_m"
+                android:text="@string/save"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/minStockEt" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

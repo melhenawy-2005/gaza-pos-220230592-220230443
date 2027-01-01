@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layoutDirection="rtl"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/space_s">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/card_padding">
+
+        <ImageView
+            android:id="@+id/productIcon"
+            style="@style/GazaPOS.Icon"
+            android:src="@drawable/ic_products"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/accent_gold" />
+
+        <TextView
+            android:id="@+id/productNameTv"
+            style="@style/GazaPOS.Title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/default_product_name"
+            android:layout_marginStart="@dimen/card_padding"
+            android:layout_marginEnd="@dimen/space_s"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAlignment="viewStart"
+            app:layout_constraintBottom_toTopOf="@id/productInfoTv"
+            app:layout_constraintEnd_toStartOf="@id/productBadgeTv"
+            app:layout_constraintStart_toEndOf="@id/productIcon"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/productInfoTv"
+            style="@style/GazaPOS.Sub"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/default_product_info"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@id/productNameTv"
+            app:layout_constraintStart_toStartOf="@id/productNameTv"
+            app:layout_constraintTop_toBottomOf="@id/productNameTv" />
+
+        <TextView
+            android:id="@+id/productBadgeTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/low"
+            android:layout_marginEnd="@dimen/space_s"
+            android:background="@drawable/bg_badge"
+            android:paddingHorizontal="@dimen/space_s"
+            android:textColor="@color/surface_white"
+            android:textSize="@dimen/text_sub"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/openIcon"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/openIcon"
+            android:layout_width="@dimen/icon_small"
+            android:layout_height="@dimen/icon_small"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_chevron"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

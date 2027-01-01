@@ -23,6 +23,7 @@ import com.example.gazapos.fragments.CustomersFragment;
 import com.example.gazapos.fragments.CategoriesFragment;
 import com.example.gazapos.fragments.OnFragmentListener;
 import com.example.gazapos.fragments.PlaceholderFragment;
+import com.example.gazapos.fragments.ProductsFragment;
 import com.google.android.material.navigation.NavigationView;
 
 public class MainActivity extends BaseActivity
@@ -155,7 +156,7 @@ public class MainActivity extends BaseActivity
             return PlaceholderFragment.newInstance(R.string.dashboard);
         }
         if (id == R.id.productsItem) {
-            return PlaceholderFragment.newInstance(R.string.products);
+            return new ProductsFragment();
         }
         if (id == R.id.categoriesItem) {
             return new CategoriesFragment();

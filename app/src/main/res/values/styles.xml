@@ -65,4 +65,12 @@
     <style name="GazaPOS.TabText" parent="GazaPOS.NavText">
         <item name="android:textSize">@dimen/text_title</item>
     </style>
+    <style name="GazaPOS.Input.Spinner">
+        <item name="android:background">@drawable/bg_spinner</item>
+        <item name="android:paddingStart">@dimen/space_s</item>
+    </style>
+    <style name="GazaPOS.Input.Number">
+        <item name="android:inputType">numberDecimal</item>
+        <item name="android:maxLength">10</item>
+    </style>
 </resources>

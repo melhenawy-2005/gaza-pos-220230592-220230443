@@ -13,6 +13,10 @@ import org.jetbrains.annotations.NotNull;
         indices = {@Index("categoryId")})
 
 public class Product {
+    public static final String PIECE = "PIECE";
+    public static final String KG = "KG";
+    public static final String BOX = "BOX";
+
     @PrimaryKey(autoGenerate = true)
     private int id;
     @NonNull

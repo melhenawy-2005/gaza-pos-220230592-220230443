@@ -5,6 +5,7 @@ import android.text.TextWatcher;
 import android.widget.EditText;
 
 import com.example.gazapos.R;
+import com.example.gazapos.entities.Product;
 
 public class Inputs {
 
@@ -19,6 +20,31 @@ public class Inputs {
             return null;
         }
         return text;
+    }
+
+    public static Double number(EditText field) {
+        String text = required(field);
+        if (text == null) {
+            return null;
+        }
+        try {
+            double value = Double.parseDouble(text);
+            if (value >= 0) {
+                return value;
+            }
+        } catch (NumberFormatException ignored) {
+        }
+        showError(field, R.string.invalid_number);
+        return null;
+    }
+
+    public static Double quantity(EditText field, String unit) {
+        Double value = number(field);
+        if (value != null && !Product.KG.equals(unit) && value % 1 != 0) {
+            showError(field, R.string.whole_number_only);
+            return null;
+        }
+        return value;
     }
 
     public static void showError(EditText field, int message) {

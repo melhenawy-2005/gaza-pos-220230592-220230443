@@ -68,6 +68,14 @@ public class MyViewModel extends AndroidViewModel {
         repository.deleteProduct(product);
     }
 
+    public LiveData<Integer> addProduct(Product product, String dateTime, String note) {
+        return repository.addProduct(product, dateTime, note);
+    }
+
+    public LiveData<Integer> editProduct(Product product) {
+        return repository.editProduct(product);
+    }
+
     public LiveData<List<Product>> getAllProducts() {
         return repository.getAllProducts();
     }
