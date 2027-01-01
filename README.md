@@ -44,10 +44,10 @@ The application uses a Navy & Gold visual identity to provide a professional, cl
 
 | Color | Hex Code | Usage |
 |---|---|---|
-| Navy | `#1B2A4A` | Primary color |
-| Dark Navy | `#0F172A` | Primary variant and status bar |
-| Gold | `#C89B3C` | Accent color |
-| Light Background | `#F8FAFC` | App background |
+| Navy | `#172544` | Primary color |
+| Dark Navy | `#0F1B36` | Primary variant and status bar |
+| Gold | `#C6923A` | Accent color |
+| Light Background | `#FDF8F1` | App background |
 | White | `#FFFFFF` | Surfaces and text on primary color |
 
 The user interface will be in Arabic with Right-to-Left (RTL) layout support.
@@ -209,13 +209,13 @@ The following table describes the planned division of responsibilities. Implemen
 | UI Design & Navigation | Both Members | In Progress |
 | Database Design & Room Foundation | Both Members | Completed |
 | Dashboard | Both Members | Not Started |
-| Products & Categories | Maryam El Henawy | Not Started |
+| Products & Categories | Maryam El Henawy | In Progress |
 | Stock Management | Maryam El Henawy | Not Started |
 | New Sale & Cart | Maryam El Henawy | Not Started |
 | Checkout & Payments | Maryam El Henawy | Not Started |
 | Invoices & Returns | Maryam El Henawy | Not Started |
 | PIN Lock | Alaa Thabet | Not Started |
-| Customers & Debts | Alaa Thabet | Not Started |
+| Customers & Debts | Alaa Thabet | In Progress |
 | Notifications & Reminders | Alaa Thabet | Not Started |
 | Reports | Alaa Thabet | Not Started |
 | Settings | Alaa Thabet | Not Started |
