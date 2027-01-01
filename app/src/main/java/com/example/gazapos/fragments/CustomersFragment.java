@@ -27,10 +27,8 @@ public class CustomersFragment extends Fragment {
     }
 
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        FragmentCustomersBinding binding =
-                FragmentCustomersBinding.inflate(inflater, container, false);
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        FragmentCustomersBinding binding = FragmentCustomersBinding.inflate(inflater, container, false);
         requireActivity().setTitle(R.string.customers);
 
         ArrayList<String> tabs = new ArrayList<>();
@@ -46,7 +44,7 @@ public class CustomersFragment extends Fragment {
                 (tab, position) -> tab.setText(tabs.get(position))).attach();
 
         binding.addCustomerBt.setOnClickListener(v ->
-                listener.onOpenFragment(PlaceholderFragment.newInstance(R.string.add_customer)));
+                listener.onOpenFragment(CustomerFormFragment.newInstance(0)));
         return binding.getRoot();
     }
 }

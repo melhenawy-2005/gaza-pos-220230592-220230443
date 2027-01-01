@@ -60,6 +60,8 @@
     <string name="hint_customer_name">أدخل اسم الزبون</string>
     <string name="hint_phone">059xxxxxxx</string>
     <string name="hint_notes">أدخل ملاحظات عن الزبون</string>
+
+
     <string name="product_info">%1$s، %2$s</string>
     <string name="low">ناقص</string>
     <string name="stopped">موقوف</string>
@@ -93,4 +95,7 @@
     <string name="whole_number_only">الكسور مسموحة للكيلو فقط</string>
     <string name="empty_products">لا توجد منتجات بعد</string>
     <string name="add_product_button">+ إضافة منتج</string>
+    <string name="edit_customer">تعديل زبون</string>
+    <string name="invalid_phone">رقم الجوال يجب أن يبدأ بـ 059 أو 056 ويتكون من 10 أرقام</string>
+    <string name="contacts_denied">لا يمكن الاستيراد بدون إذن جهات الاتصال، يمكنك كتابة البيانات يدويًا</string>
 </resources>

@@ -10,22 +10,19 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.gazapos.R;
 import com.example.gazapos.databinding.ItemCustomerBinding;
 import com.example.gazapos.entities.Customer;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
+import com.example.gazapos.utils.Formats;
 import java.util.List;
-import java.util.Locale;
 
 public class CustomersAdapter extends RecyclerView.Adapter<CustomersAdapter.CustomerViewHolder> {
 
-    private static final int[] AVATAR_COLORS = {
-            R.color.avatar_green, R.color.avatar_gold, R.color.avatar_orange, R.color.primary_navy};
+    private static final int[] AVATAR_COLORS = {R.color.avatar_green, R.color.avatar_gold, R.color.avatar_orange, R.color.primary_navy};
 
     private List<Customer> customers;
-    private DecimalFormat moneyFormat =
-            new DecimalFormat("#,##0.##", DecimalFormatSymbols.getInstance(Locale.US));
+    private CustomerListener listener;
 
-    public CustomersAdapter(List<Customer> customers) {
+    public CustomersAdapter(List<Customer> customers, CustomerListener listener) {
         this.customers = customers;
+        this.listener = listener;
     }
 
     public void setCustomers(List<Customer> customers) {
@@ -57,12 +54,14 @@ public class CustomersAdapter extends RecyclerView.Adapter<CustomersAdapter.Cust
                 ColorStateList.valueOf(ContextCompat.getColor(context, color)));
 
         double debt = customer.getDebtBalance();
-        binding.debtTv.setText(context.getString(R.string.money, moneyFormat.format(debt)));
+        binding.debtTv.setText(Formats.money(context, debt));
         if (debt > 0) {
             binding.debtTv.setTextColor(ContextCompat.getColor(context, R.color.status_danger));
         } else {
             binding.debtTv.setTextColor(ContextCompat.getColor(context, R.color.text_secondary));
         }
+
+        binding.getRoot().setOnClickListener(v -> listener.onEdit(customer));
     }
 
     @Override

@@ -1,5 +1,6 @@
 package com.example.gazapos.fragments;
 
+import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -11,6 +12,7 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import com.example.gazapos.R;
+import com.example.gazapos.adapters.CustomerListener;
 import com.example.gazapos.adapters.CustomersAdapter;
 import com.example.gazapos.databinding.FragmentCustomersListBinding;
 import com.example.gazapos.entities.Customer;
@@ -18,11 +20,11 @@ import com.example.gazapos.viewmodels.MyViewModel;
 import java.util.ArrayList;
 import java.util.List;
 
-public class CustomersListFragment extends Fragment {
+public class CustomersListFragment extends Fragment implements CustomerListener {
 
     private static final String ARG_DEBTORS = "debtors";
-
     private boolean debtors;
+    private OnFragmentListener listener;
 
     public CustomersListFragment() {
     }
@@ -33,6 +35,12 @@ public class CustomersListFragment extends Fragment {
         CustomersListFragment fragment = new CustomersListFragment();
         fragment.setArguments(args);
         return fragment;
+    }
+
+    @Override
+    public void onAttach(@NonNull Context context) {
+        super.onAttach(context);
+        listener = (OnFragmentListener) context;
     }
 
     @Override
@@ -49,7 +57,7 @@ public class CustomersListFragment extends Fragment {
         FragmentCustomersListBinding binding =
                 FragmentCustomersListBinding.inflate(inflater, container, false);
 
-        CustomersAdapter adapter = new CustomersAdapter(new ArrayList<>());
+        CustomersAdapter adapter = new CustomersAdapter(new ArrayList<>(), this);
         binding.customersRv.setAdapter(adapter);
         binding.customersRv.setLayoutManager(new LinearLayoutManager(requireContext()));
 
@@ -68,5 +76,9 @@ public class CustomersListFragment extends Fragment {
             binding.emptyTv.setVisibility(list.isEmpty() ? View.VISIBLE : View.GONE);
         });
         return binding.getRoot();
+    }
+    @Override
+    public void onEdit(Customer customer) {
+        listener.onOpenFragment(CustomerFormFragment.newInstance(customer.getId()));
     }
 }

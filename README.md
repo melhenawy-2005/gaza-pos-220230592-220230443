@@ -28,6 +28,8 @@ The application is designed to work fully offline. All data is stored locally on
 | Android Studio | Development environment |
 | Room Database | Local database storage |
 | LiveData | Observing database changes |
+| Fragments | Building and switching between screens |
+| TabLayout & ViewPager2 | Switching between all customers and debtors |
 | RecyclerView | Displaying lists |
 | Custom Adapters | Managing list items |
 | View Binding | Accessing UI components |
@@ -50,7 +52,7 @@ The application uses a Navy & Gold visual identity to provide a professional, cl
 | Light Background | `#FDF8F1` | App background |
 | White | `#FFFFFF` | Surfaces and text on primary color |
 
-The user interface will be in Arabic with Right-to-Left (RTL) layout support.
+The user interface is in Arabic with Right-to-Left (RTL) layout support.
 
 ---
 
