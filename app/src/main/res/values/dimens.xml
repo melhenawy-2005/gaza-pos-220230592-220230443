@@ -54,4 +54,5 @@
     <dimen name="radius_badge">8dp</dimen>
     <dimen name="icon_small">18dp</dimen>
     <dimen name="add_button_bottom">24dp</dimen>
+    <dimen name="text_number">19sp</dimen>
 </resources>

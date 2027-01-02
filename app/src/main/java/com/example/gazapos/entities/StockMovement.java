@@ -14,6 +14,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class StockMovement {
     public static final String RESTOCK = "RESTOCK";
+    public static final String ADJUST = "ADJUST";
 
     @PrimaryKey(autoGenerate = true)
     private int id;

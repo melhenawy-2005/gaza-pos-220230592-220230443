@@ -44,6 +44,8 @@ public interface ProductDao {
     int countOthersWithCode(String code, int id);
     @Insert
     void insertMovement(StockMovement movement);
+    @Query("DELETE FROM StockMovement WHERE productId = :id")
+    void deleteMovements(int id);
 
     @Transaction
     default boolean addProduct(Product product, String dateTime, String note) {
@@ -72,5 +74,37 @@ public interface ProductDao {
 
     default boolean canUseUnit(int id, String unit) {
         return Product.KG.equals(unit) || findById(id).getQuantity() % 1 == 0;
+    }
+
+    @Transaction
+    default void restock(int id, double added, double buyPrice, String dateTime) {
+        Product product = findById(id);
+        product.setQuantity(round(product.getQuantity() + added));
+        product.setBuyPrice(buyPrice);
+        update(product);
+        insertMovement(new StockMovement(id, added, StockMovement.RESTOCK, dateTime, null));
+    }
+
+    @Transaction
+    default boolean adjust(int id, double counted, String note, String dateTime) {
+        Product product = findById(id);
+        double change = round(counted - product.getQuantity());
+        if (change == 0) {
+            return false;
+        }
+        product.setQuantity(counted);
+        update(product);
+        insertMovement(new StockMovement(id, change, StockMovement.ADJUST, dateTime, note));
+        return true;
+    }
+
+    @Transaction
+    default void deleteWithMovements(Product product) {
+        deleteMovements(product.getId());
+        delete(product);
+    }
+
+    static double round(double value) {
+        return Math.round(value * 1000) / 1000.0;
     }
 }

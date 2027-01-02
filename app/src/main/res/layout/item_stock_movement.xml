@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layoutDirection="rtl"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/space_s">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/card_padding">
+
+        <ImageView
+            android:id="@+id/movementIcon"
+            style="@style/GazaPOS.Icon"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/accent_gold" />
+
+        <TextView
+            android:id="@+id/movementReasonTv"
+            style="@style/GazaPOS.Title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/restock"
+            android:layout_marginStart="@dimen/card_padding"
+            android:layout_marginEnd="@dimen/space_s"
+            app:layout_constraintBottom_toTopOf="@id/movementDateTv"
+            app:layout_constraintEnd_toStartOf="@id/movementChangeTv"
+            app:layout_constraintStart_toEndOf="@id/movementIcon"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/movementDateTv"
+            style="@style/GazaPOS.Sub"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/default_date_time"
+            android:textAlignment="viewStart"
+            android:textDirection="ltr"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@id/movementReasonTv"
+            app:layout_constraintStart_toStartOf="@id/movementReasonTv"
+            app:layout_constraintTop_toBottomOf="@id/movementReasonTv" />
+
+        <TextView
+            android:id="@+id/movementChangeTv"
+            style="@style/GazaPOS.Title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/default_change"
+            android:textDirection="ltr"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

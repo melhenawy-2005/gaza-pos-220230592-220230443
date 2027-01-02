@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layoutDirection="rtl"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_light">
+
+    <ImageView
+        style="@style/GazaPOS.Wave"
+        android:src="@drawable/bg_wave"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/space_m">
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/infoCard"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/card_padding">
+
+                    <ImageView
+                        android:id="@+id/productIcon"
+                        style="@style/GazaPOS.Icon"
+                        android:src="@drawable/ic_products"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:tint="@color/accent_gold" />
+
+                    <TextView
+                        android:id="@+id/nameTv"
+                        style="@style/GazaPOS.Title"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="@string/default_product_name"
+                        android:layout_marginHorizontal="@dimen/card_padding"
+                        android:textAlignment="viewStart"
+                        app:layout_constraintBottom_toTopOf="@id/codeTv"
+                        app:layout_constraintEnd_toStartOf="@id/quantityTv"
+                        app:layout_constraintStart_toEndOf="@id/productIcon"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/codeTv"
+                        style="@style/GazaPOS.Sub"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="@string/no_code"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="@id/nameTv"
+                        app:layout_constraintStart_toStartOf="@id/nameTv"
+                        app:layout_constraintTop_toBottomOf="@id/nameTv" />
+
+                    <TextView
+                        android:id="@+id/quantityTv"
+                        style="@style/GazaPOS.Title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/default_quantity"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/buyCard"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_s"
+                app:layout_constraintEnd_toStartOf="@id/sellCard"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/infoCard">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/card_padding">
+
+                    <ImageView
+                        android:id="@+id/buyIcon"
+                        android:layout_width="@dimen/icon_nav"
+                        android:layout_height="@dimen/icon_nav"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_sale"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:tint="@color/primary_navy" />
+
+                    <TextView
+                        android:id="@+id/buyLabelTv"
+                        style="@style/GazaPOS.Sub"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="@string/buy"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/buyIcon" />
+
+                    <TextView
+                        android:id="@+id/buyPriceTv"
+                        style="@style/GazaPOS.Title.Number"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="@string/default_price"
+                        android:textAlignment="viewStart"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/buyLabelTv" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/sellCard"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_s"
+                android:layout_marginTop="@dimen/space_s"
+                app:layout_constraintEnd_toStartOf="@id/profitCard"
+                app:layout_constraintStart_toEndOf="@id/buyCard"
+                app:layout_constraintTop_toBottomOf="@id/infoCard">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/card_padding">
+
+                    <ImageView
+                        android:id="@+id/sellIcon"
+                        android:layout_width="@dimen/icon_nav"
+                        android:layout_height="@dimen/icon_nav"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_categories"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:tint="@color/primary_navy" />
+
+                    <TextView
+                        android:id="@+id/sellLabelTv"
+                        style="@style/GazaPOS.Sub"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="@string/sell"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/sellIcon" />
+
+                    <TextView
+                        android:id="@+id/sellPriceTv"
+                        style="@style/GazaPOS.Title.Number"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="@string/default_price"
+                        android:textAlignment="viewStart"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/sellLabelTv" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/profitCard"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_s"
+                android:layout_marginTop="@dimen/space_s"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/sellCard"
+                app:layout_constraintTop_toBottomOf="@id/infoCard">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/card_padding">
+
+                    <ImageView
+                        android:id="@+id/profitIcon"
+                        android:layout_width="@dimen/icon_nav"
+                        android:layout_height="@dimen/icon_nav"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_cash"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:tint="@color/primary_navy" />
+
+                    <TextView
+                        android:id="@+id/profitLabelTv"
+                        style="@style/GazaPOS.Sub"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="@string/profit"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/profitIcon" />
+
+                    <TextView
+                        android:id="@+id/profitTv"
+                        style="@style/GazaPOS.Title.Number"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="@string/default_price"
+                        android:textAlignment="viewStart"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/profitLabelTv" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <Button
+                android:id="@+id/restockBt"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_s"
+                android:text="@string/restock"
+                app:layout_constraintEnd_toStartOf="@id/adjustBt"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/buyCard" />
+
+            <Button
+                android:id="@+id/adjustBt"
+                style="@style/GazaPOS.Button.Outlined"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_s"
+                android:layout_marginTop="@dimen/space_s"
+                android:text="@string/adjust_quantity"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/restockBt"
+                app:layout_constraintTop_toBottomOf="@id/buyCard" />
+
+            <TextView
+                android:id="@+id/movementsLabelTv"
+                style="@style/GazaPOS.Title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_m"
+                android:text="@string/stock_movements"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/restockBt" />
+
+            <TextView
+                android:id="@+id/emptyTv"
+                style="@style/GazaPOS.Sub"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_s"
+                android:text="@string/empty_movements"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/movementsLabelTv" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/movementsRv"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_s"
+                android:nestedScrollingEnabled="false"
+                tools:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:itemCount="3"
+                tools:listitem="@layout/item_stock_movement"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/emptyTv" />
+
+            <Button
+                android:id="@+id/editBt"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_s"
+                android:text="@string/edit_product"
+                app:layout_constraintEnd_toStartOf="@id/activeBt"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/movementsRv" />
+
+            <Button
+                android:id="@+id/activeBt"
+                style="@style/GazaPOS.Button.Outlined"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_s"
+                android:layout_marginTop="@dimen/space_s"
+                android:text="@string/stop_product"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/editBt"
+                app:layout_constraintTop_toBottomOf="@id/movementsRv" />
+
+            <Button
+                android:id="@+id/deleteBt"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/delete_product"
+                android:textColor="@color/status_danger"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/editBt" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

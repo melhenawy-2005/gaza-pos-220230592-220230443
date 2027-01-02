@@ -64,8 +64,16 @@ public class MyViewModel extends AndroidViewModel {
         repository.updateProduct(product);
     }
 
-    public void deleteProduct(Product product) {
-        repository.deleteProduct(product);
+    public LiveData<Boolean> deleteProduct(Product product) {
+        return repository.deleteProduct(product);
+    }
+
+    public void restock(int productId, double added, double buyPrice, String dateTime) {
+        repository.restock(productId, added, buyPrice, dateTime);
+    }
+
+    public LiveData<Boolean> adjustStock(int productId, double counted, String reason, String dateTime) {
+        return repository.adjustStock(productId, counted, reason, dateTime);
     }
 
     public LiveData<Integer> addProduct(Product product, String dateTime, String note) {
@@ -178,6 +186,10 @@ public class MyViewModel extends AndroidViewModel {
 
     public LiveData<List<StockMovement>> getAllStockMovements() {
         return repository.getAllStockMovements();
+    }
+
+    public LiveData<List<StockMovement>> getMovementsByProductId(int productId) {
+        return repository.getMovementsByProductId(productId);
     }
 
     public LiveData<StockMovement> getStockMovementById(int id) {

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layoutDirection="rtl"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/dialog_padding"
+        android:paddingTop="@dimen/space_s">
+
+        <TextView
+            android:id="@+id/currentTv"
+            style="@style/GazaPOS.Sub"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/default_current_quantity"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/quantityLabelTv"
+            style="@style/GazaPOS.Label"
+            android:layout_width="0dp"
+            android:text="@string/added_quantity"
+            android:labelFor="@id/quantityEt"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/currentTv" />
+
+        <EditText
+            android:id="@+id/quantityEt"
+            style="@style/GazaPOS.Input.Number"
+            android:layout_width="0dp"
+            android:hint="@string/hint_quantity"
+            android:importantForAutofill="no"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/quantityLabelTv" />
+
+        <TextView
+            android:id="@+id/buyPriceLabelTv"
+            style="@style/GazaPOS.Label"
+            android:layout_width="0dp"
+            android:labelFor="@id/buyPriceEt"
+            android:text="@string/new_buy_price"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/quantityEt" />
+
+        <EditText
+            android:id="@+id/buyPriceEt"
+            style="@style/GazaPOS.Input.Number"
+            android:layout_width="0dp"
+            android:hint="@string/currency"
+            android:importantForAutofill="no"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/buyPriceLabelTv" />
+
+        <androidx.constraintlayout.widget.Group
+            android:id="@+id/priceGroup"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:constraint_referenced_ids="buyPriceLabelTv,buyPriceEt" />
+
+        <TextView
+            android:id="@+id/reasonLabelTv"
+            style="@style/GazaPOS.Label"
+            android:layout_width="0dp"
+            android:labelFor="@id/reasonEt"
+            android:text="@string/adjust_reason"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/quantityEt" />
+
+        <EditText
+            android:id="@+id/reasonEt"
+            style="@style/GazaPOS.Input"
+            android:layout_width="0dp"
+            android:hint="@string/adjust_reason_hint"
+            android:inputType="text"
+            android:maxLength="60"
+            android:importantForAutofill="no"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/reasonLabelTv" />
+
+        <androidx.constraintlayout.widget.Group
+            android:id="@+id/reasonGroup"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:constraint_referenced_ids="reasonLabelTv,reasonEt" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

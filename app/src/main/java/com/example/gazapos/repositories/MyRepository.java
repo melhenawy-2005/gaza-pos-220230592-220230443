@@ -111,10 +111,31 @@ public class MyRepository {
         });
     }
 
-    public void deleteProduct(Product product) {
+    public LiveData<Boolean> deleteProduct(Product product) {
+        MutableLiveData<Boolean> result = new MutableLiveData<>();
         AppDatabase.databaseWriteExecutor.execute(() -> {
-            productDao.delete(product);
+            try {
+                productDao.deleteWithMovements(product);
+                result.postValue(true);
+            } catch (SQLiteConstraintException e) {
+                result.postValue(false);
+            }
         });
+        return result;
+    }
+
+    public void restock(int productId, double added, double buyPrice, String dateTime) {
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            productDao.restock(productId, added, buyPrice, dateTime);
+        });
+    }
+
+    public LiveData<Boolean> adjustStock(int productId, double counted, String reason, String dateTime) {
+        MutableLiveData<Boolean> result = new MutableLiveData<>();
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            result.postValue(productDao.adjust(productId, counted, reason, dateTime));
+        });
+        return result;
     }
 
     public LiveData<Integer> addProduct(Product product, String dateTime, String note) {
@@ -272,6 +293,10 @@ public class MyRepository {
 
     public LiveData<List<StockMovement>> getAllStockMovements() {
         return stockMovementDao.getAllStockMovements();
+    }
+
+    public LiveData<List<StockMovement>> getMovementsByProductId(int productId) {
+        return stockMovementDao.getMovementsByProductId(productId);
     }
 
     public LiveData<StockMovement> getStockMovementById(int id) {

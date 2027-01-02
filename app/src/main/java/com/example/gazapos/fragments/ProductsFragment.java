@@ -62,6 +62,6 @@ public class ProductsFragment extends Fragment implements ProductListener {
 
     @Override
     public void onClick(Product product) {
-        listener.onOpenFragment(ProductFormFragment.newInstance(product.getId()));
+        listener.onOpenFragment(ProductDetailsFragment.newInstance(product.getId()));
     }
 }
