@@ -212,7 +212,7 @@ The following table describes the planned division of responsibilities. Implemen
 | Database Design & Room Foundation | Both Members | Completed |
 | Dashboard | Both Members | Not Started |
 | Products & Categories | Maryam El Henawy | In Progress |
-| Stock Management | Maryam El Henawy | Not Started |
+| Stock Management | Maryam El Henawy | In Progress |
 | New Sale & Cart | Maryam El Henawy | Not Started |
 | Checkout & Payments | Maryam El Henawy | Not Started |
 | Invoices & Returns | Maryam El Henawy | Not Started |
